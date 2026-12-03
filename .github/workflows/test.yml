@@ -1,0 +1,45 @@
+name: Landing page tracking
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tracking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Start fictional preview
+        run: |
+          node examples/preview.js --port 4173 > "$RUNNER_TEMP/tracking-preview.log" 2>&1 &
+          url='http://127.0.0.1:4173/landing/working'
+          curl --retry 15 --retry-connrefused --retry-max-time 30 --max-time 2 --fail --silent --show-error --output /dev/null "$url"
+      - name: Run the action on the working page
+        id: tracking
+        uses: ./
+        with:
+          config: examples/tracking.config.json
+          case: working
+      - name: Verify action outputs
+        env:
+          RESULT: ${{ steps.tracking.outputs.result }}
+          FAILED_CASES: ${{ steps.tracking.outputs.failed-cases }}
+        run: |
+          test "$RESULT" = pass
+          test "$FAILED_CASES" = 0
+          test -s .tracking-check/tracking-report.json
+          test -s .tracking-check/tracking-report.md
+      - name: Run the browser and CLI tests
+        run: npm test
+      - name: Upload tracking reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: tracking-report
+          path: .tracking-check/tracking-report.*
+          include-hidden-files: true

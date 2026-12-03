@@ -1,0 +1,49 @@
+{
+  "id": "L01",
+  "title": "Landing page tracking check",
+  "prompt": "Does this preview track a lead?",
+  "left_title": "Local browser check",
+  "right_title": "GitHub Actions check",
+  "left_steps": [
+    "Start the preview site",
+    "Save campaign URL and expected event",
+    "Run the browser check locally"
+  ],
+  "right_steps": [
+    "Point the workflow at the preview",
+    "Run the check on a pull request"
+  ],
+  "left_note": "Loopback preview and fictional events.",
+  "right_note": "The action runs the same Chromium check.",
+  "right_kind": "verified",
+  "result_title": "Tracking check failed",
+  "rows": [
+    [
+      "Page response",
+      "HTTP 200"
+    ],
+    [
+      "Campaign tag",
+      "Missing"
+    ],
+    [
+      "Form ID",
+      "Mismatch"
+    ]
+  ],
+  "evidence": "README.md; examples/failing.md; .github/workflows/test.yml",
+  "icon": "logo-sq.png",
+  "result_caption": "Chromium check · sample data",
+  "left_action": "files",
+  "files": [
+    "tracking.config.json"
+  ],
+  "left_origin": "Campaign test files",
+  "left_target": "Local test config",
+  "left_button": "Run test locally",
+  "right_actor": "GitHub Actions",
+  "right_state": "Preview is running",
+  "right_button": "Run tracking check",
+  "right_progress": "Replaying the preview in Chromium",
+  "right_done": "Tag and form mismatch reported"
+}

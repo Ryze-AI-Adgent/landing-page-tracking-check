@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Meta Ads audit · CSV upload and Ryze</title>
+<style>
+__ORIGINAL_STYLE__
+.scene-heading { min-height:46px; }
+.panel { position:relative; }
+.panel h2 { margin-bottom:11px; }
+.panel .sub { margin:0 0 15px; color:#65615b; font-size:16px; }
+.work { height:133px; padding:13px; border:1px solid #e6e1d9; border-radius:12px; }
+.manual-work { display:grid; grid-template-columns:197px 1fr; gap:11px; background:#faf9f6; }
+.zone-label { margin:0 0 7px; color:#65615b; font-size:13px; font-weight:650; }
+.file-stack { position:relative; }
+.file { display:flex; align-items:center; gap:8px; width:187px; height:36px; border:1px solid #ddd6cf; border-radius:7px; background:#fff; color:#242323; font:600 14px "Segoe UI",sans-serif; padding:0 8px; white-space:nowrap; }
+.csv { display:grid; place-items:center; flex:0 0 31px; height:21px; border-radius:4px; background:#e7f2eb; color:#24613f; font-size:10px; }
+.file-stack .file + .file { margin-top:5px; }
+.drop-zone { height:102px; border:1.6px dashed #c9c1b6; background:#fff; border-radius:9px; padding:7px 10px; transition:none; }
+.drop-zone.active { border-color:#c4623d; background:#fff3ec; box-shadow:0 0 0 2px #f4d0bf; }
+.drop-zone .hint { margin:10px 0 0; color:#777069; font-size:13px; }
+.drop-zone .file { width:166px; height:25px; padding:0 5px; margin-top:3px; font-size:12px; }
+.drop-zone .csv { height:16px; flex-basis:27px; font-size:9px; }
+.dock { position:relative; padding:10px 12px; height:44px; margin-top:11px; display:flex; align-items:center; gap:10px; border:1px solid #e6e1d9; border-radius:10px; background:#fff; font-size:16px; }
+.dock img, .widget img { width:22px; height:22px; object-fit:contain; }
+.dock button, .widget button { border:0; border-radius:7px; background:#ab4d2e; color:white; font:650 15px "Segoe UI",sans-serif; padding:6px 12px; }
+.dock button { margin-left:auto; }
+.dock button[aria-disabled=true] { background:#ebe6e0; color:#746d66; }
+.ryze-work { background:#fff; border-color:#efc8b7; padding:12px 14px; }
+.widget { display:flex; align-items:center; gap:9px; }
+.widget .connected { margin-left:auto; border-radius:20px; padding:4px 8px; background:#e7f2eb; color:#24613f; font-size:13px; font-weight:650; }
+.widget b { font-size:17px; }
+.widgets { margin-top:13px; display:flex; align-items:center; justify-content:space-between; }
+.widgets span { font-size:15px; color:#625e58; }
+.widgets button { min-width:118px; min-height:35px; }
+.widgets button.running { background:#f6ddd1; color:#853d25; }
+.widgets button.done { background:#e7f2eb; color:#24613f; }
+.reply { margin-top:12px; padding:10px 13px 8px; }
+.reply header { margin-bottom:6px; font-size:13px; }
+.reply p { margin:0 0 6px; font-size:20px; }
+.reply td { padding:3px 0; font-size:15px; }
+.overlay { position:absolute; pointer-events:none; z-index:5; }
+.drag { box-shadow:0 6px 20px #52372138; border-color:#ba6d4e; transform:rotate(-4deg); margin:0; }
+.cursor { width:27px; height:30px; filter:drop-shadow(0 1px 2px #0005); }
+.pulse { width:32px; height:32px; border:2px solid #c96543; border-radius:100%; transform:translate(-50%,-50%); }
+.progress { width:165px; height:6px; background:#f8e6db; border-radius:12px; margin-top:13px; overflow:hidden; }
+.progress span { display:block; height:100%; background:#ca6d4c; border-radius:12px; }
+[data-hide=true] { visibility:hidden; }
+[hidden] { display:none !important; }
+.cursor { z-index:7; }
+</style>
+<body>
+<header class="scene-heading">
+  <img alt="" src="assets/meta.svg"><h1>Meta Ads account audit</h1>
+  <span>“Audit purchase CPA by attribution.”</span>
+</header>
+<main>
+<section class="panel" id="manual">
+  <h2>Upload CSVs to Claude</h2><p class="sub">Export two files from Meta Ads Manager.</p>
+  <div class="work manual-work">
+    <div class="file-stack">
+      <p class="zone-label">DOWNLOADED FILES</p>
+      <div class="file" id="source-a"><span class="csv">CSV</span>ad-sets.csv</div>
+      <div class="file" id="source-b"><span class="csv">CSV</span>weekly-ads.csv</div>
+    </div>
+    <div class="drop-zone" id="drop">
+      <p class="zone-label">CLAUDE ATTACHMENTS</p>
+      <p class="hint" id="hint">Drag the files here</p>
+      <div class="file" id="target-a"><span class="csv">CSV</span>ad-sets.csv</div>
+      <div class="file" id="target-b"><span class="csv">CSV</span>weekly-ads.csv</div>
+    </div>
+  </div>
+  <div class="dock" id="dock">
+    <img alt="" src="assets/claude.png">Audit purchase CPA by attribution.
+    <button id="send" aria-disabled="true">Send</button>
+  </div>
+  <div id="left-result"></div>
+  <div id="left-pointer" class="overlay cursor"></div>
+  <div id="drag" class="overlay file drag"></div><div id="left-pulse" class="overlay pulse"></div>
+</section>
+<section class="panel" id="connected">
+  <h2>Run in Ryze AI</h2><p class="sub">One click after connecting Meta Ads.</p>
+  <div class="work ryze-work">
+    <div class="widget"><img alt="" src="assets/logo-sq.png"><b>Ryze AI</b><span class="connected">Meta Ads connected</span></div>
+    <div class="widget widgets"><span id="status">Read ad sets and weekly results</span><button id="run">Run audit</button></div>
+    <div class="progress" id="right-progress"><span id="meter"></span></div>
+  </div>
+  <div class="dock"><img alt="" src="assets/meta.svg">Illustrative workflow · sample data</div>
+  <div id="right-result"></div>
+  <div id="right-pointer" class="overlay cursor"></div><div id="right-pulse" class="overlay pulse"></div>
+</section>
+</main>
+<template id="result">
+  <div class="reply">
+    <header><img alt="" src="assets/claude.png">Sample report</header>
+    <p>Provisional cost per purchase</p>
+    <table aria-label="Separate attribution windows">
+      <tr><td>7-day click or 1-day view</td><td>€28.12</td></tr>
+      <tr><td>1-day click (separate)</td><td>€20.00</td></tr>
+      <tr><td>Ad sets in export</td><td>13</td></tr>
+    </table>
+  </div>
+</template>
+<script>
+const at = (id) => document.getElementById(id);
+const show = (id, value) => at(id).hidden = !value;
+const place = (id, x, y) => Object.assign(at(id).style, {left:x+'px', top:y+'px'});
+const local = (id, panel) => {
+  const box=at(id).getBoundingClientRect(), parent=at(panel).getBoundingClientRect();
+  return {x:box.x-parent.x-1,y:box.y-parent.y-1,w:box.width,h:box.height};
+};
+const motion = (a,b,f) => a+(b-a)*Math.max(0,Math.min(1,f));
+const pointer = '<svg xmlns="http://www.w3.org/2000/svg" width="27" height="30" viewBox="0 0 27 30"><path fill="#292523" stroke="white" stroke-width="2" stroke-linejoin="round" d="M3 2L22 18L13 18L10 26Z"/></svg>';
+at('left-pointer').innerHTML = pointer;
+at('right-pointer').innerHTML = pointer;
+function card(id, visible) {
+  at(id).replaceChildren();
+  if (visible) at(id).append(at('result').content.cloneNode(true));
+}
+window.renderScene = (t) => {
+  const first = t >= 1.20 && t < 2.76;
+  const second = t >= 3.32 && t < 5.05;
+  const firstAttached=t >= 2.76;
+  const secondAttached=t >= 5.05;
+  const sent=t >= 5.83;
+  const clicking=t >= 1.16 && t < 1.50;
+  const running=t >= 1.36 && t < 2.84;
+  const autoDone=t >= 2.84;
+  show('hint', !firstAttached);
+  show('target-a', firstAttached);
+  show('target-b', secondAttached);
+  at('source-a').dataset.hide = first || firstAttached;
+  at('source-b').dataset.hide = second || secondAttached;
+  at('drop').classList.toggle('active', (first && t >= 2.23) || (second && t >= 4.52));
+  at('send').setAttribute('aria-disabled', !secondAttached || sent);
+  at('send').textContent = sent ? 'Sent' : 'Send';
+  const a = local('source-a','manual'), b = local('source-b','manual');
+  const drop = local('drop','manual');
+  const send = local('send','manual');
+  const run = local('run','connected');
+  const sendX = send.x+send.w/2, sendY = send.y+send.h/2;
+  const runX = run.x+run.w/2, runY = run.y+run.h/2;
+  show('drag',first || second);
+  if(first || second){
+    const from = first ? 1.20 : 3.32, to = first ? 2.76 : 5.05;
+    const f=(t-from)/(to-from);
+    const origin=first ? a : b;
+    const x=motion(origin.x,drop.x+11,f);
+    const y=motion(origin.y,drop.y+(first ? 33 : 62),f)-Math.sin(f*Math.PI)*29;
+    place('drag',x,y);
+    at('drag').innerHTML='<span class="csv">CSV</span>'+(first ? 'ad-sets.csv' : 'weekly-ads.csv');
+    place('left-pointer',x+92,y+11);
+  } else if(t < 1.20) {
+    place('left-pointer',motion(60,a.x+92,(t-.25)/.8),motion(127,a.y+11,(t-.25)/.8));
+  } else if(t < 3.32) {
+    place('left-pointer',motion(drop.x+103,b.x+92,(t-2.85)/.46),motion(drop.y+44,b.y+11,(t-2.85)/.46));
+  } else {
+    place('left-pointer',motion(drop.x+103,sendX-3,(t-5.06)/.65),motion(drop.y+73,sendY-2,(t-5.06)/.65));
+  }
+  show('left-pointer',t >= .25 && t < 6.3);
+  show('left-pulse',t >= 5.83 && t < 6.18);
+  place('left-pulse',sendX,sendY);
+  show('right-pointer',t >= .25 && t < 1.65);
+  place('right-pointer',motion(365,runX-3,(t-.29)/.84),motion(198,runY-2,(t-.29)/.84));
+  show('right-pulse',clicking); place('right-pulse',runX,runY);
+  show('right-progress',running);
+  at('meter').style.width=motion(8,100,(t-1.36)/1.48)+'%';
+  at('status').textContent=autoDone ? 'Report ready' : running ? 'Reading connected reports…' : 'Read ad sets and weekly results';
+  at('run').className=autoDone ? 'done' : running ? 'running' : '';
+  at('run').textContent=autoDone ? '✓ Done' : running ? 'Running…' : 'Run audit';
+  card('left-result',t >= 6.65);
+  card('right-result',autoDone);
+};
+window.renderScene(Number(new URLSearchParams(location.hash.slice(1)).get('t') || 0));
+</script>
+</body>
+</html>

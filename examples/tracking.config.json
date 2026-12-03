@@ -1,0 +1,29 @@
+{
+  "baseUrl": "http://127.0.0.1:4173",
+  "requiredTags": ["utm_source", "utm_medium", "utm_campaign"],
+  "timeoutMs": 1500,
+  "cases": [
+    {
+      "id": "working",
+      "url": "/go/working?utm_source=search&utm_medium=cpc&utm_campaign=fictional_spring",
+      "expectedPath": "/landing/working",
+      "event": {
+        "trigger": "click",
+        "selector": "#demo-signup",
+        "name": "generate_lead",
+        "fields": { "form_id": "newsletter" }
+      }
+    },
+    {
+      "id": "broken",
+      "url": "/go/broken?utm_source=search&utm_medium=cpc&utm_campaign=fictional_spring",
+      "expectedPath": "/landing/broken",
+      "event": {
+        "trigger": "click",
+        "selector": "#demo-signup",
+        "name": "generate_lead",
+        "fields": { "form_id": "newsletter" }
+      }
+    }
+  ]
+}

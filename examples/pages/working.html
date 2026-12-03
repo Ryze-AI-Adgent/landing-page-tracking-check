@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Field Notes newsletter</title>
+</head>
+<body>
+  <main>
+    <h1>Field Notes newsletter</h1>
+    <p>A fictional newsletter and a simulated signup.</p>
+    <button id="demo-signup" type="button">Simulate signup</button>
+    <p id="status" role="status"></p>
+  </main>
+  <script>
+    window.dataLayer = [];
+    document.querySelector('#demo-signup').addEventListener('click', () => {
+      setTimeout(() => {
+        window.dataLayer.push({ event: 'generate_lead', form_id: 'newsletter' });
+        document.querySelector('#status').textContent = 'Demo signup complete.';
+      }, 100);
+    });
+  </script>
+</body>
+</html>

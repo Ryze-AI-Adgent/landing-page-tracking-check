@@ -1,0 +1,63 @@
+name: Landing Page Tracking Check
+description: Check campaign URL tags, redirects, and conversion events in a local preview.
+author: Ryze AI
+branding:
+  icon: check-circle
+  color: orange
+
+inputs:
+  config:
+    description: Path to the JSON configuration in the caller's workspace.
+    default: tracking.config.json
+  base-url:
+    description: Override the local preview origin in the configuration.
+  case:
+    description: Run only the configured case with this ID.
+  report-directory:
+    description: Directory for the JSON and Markdown reports in the caller's workspace.
+    default: .tracking-check
+
+outputs:
+  result:
+    description: pass, fail, or error.
+    value: ${{ steps.check.outputs.result }}
+  failed-cases:
+    description: Number of cases with a failed check.
+    value: ${{ steps.check.outputs.failed-cases }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        package-manager-cache: false
+    - name: Install tracking checker
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --ignore-scripts --no-audit --no-fund
+    - name: Install Chromium
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        RUNNER_PLATFORM: ${{ runner.os }}
+      run: |
+        args=(--only-shell chromium)
+        if [[ "$RUNNER_PLATFORM" == Linux ]]; then args=(--with-deps "${args[@]}"); fi
+        node node_modules/playwright/cli.js install "${args[@]}"
+    - name: Check campaign tracking
+      id: check
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        TRACKING_ACTION: ${{ github.action_path }}
+        TRACKING_CONFIG: ${{ inputs.config }}
+        TRACKING_BASE_URL: ${{ inputs.base-url }}
+        TRACKING_CASE: ${{ inputs.case }}
+        REPORT_DIR: ${{ inputs.report-directory }}
+      run: |
+        args=(--config="$TRACKING_CONFIG")
+        args+=(--json="$REPORT_DIR/tracking-report.json" --markdown="$REPORT_DIR/tracking-report.md")
+        if [[ -n "$TRACKING_BASE_URL" ]]; then args+=(--base-url="$TRACKING_BASE_URL"); fi
+        if [[ -n "$TRACKING_CASE" ]]; then args+=(--case="$TRACKING_CASE"); fi
+        node "$TRACKING_ACTION/src/cli.js" "${args[@]}"

@@ -1,0 +1,53 @@
+{
+  "id": "L01",
+  "title": "Landing page tracking check",
+  "prompt": "Does this preview track a lead?",
+  "left_title": "Local browser check",
+  "right_title": "Ryze AI + local workflow",
+  "left_steps": [
+    "Open the landing-page preview",
+    "Paste the campaign URL and check redirect tags",
+    "Trigger the form and inspect the conversion event"
+  ],
+  "right_steps": [
+    "Point the workflow at the preview",
+    "Run the check on a pull request"
+  ],
+  "left_note": "Loopback preview and fictional events.",
+  "right_note": "The action runs the same Chromium check.",
+  "right_kind": "related",
+  "result_title": "Tracking check failed",
+  "rows": [
+    [
+      "Page response",
+      "HTTP 200"
+    ],
+    [
+      "Campaign tag",
+      "Missing"
+    ],
+    [
+      "Form ID",
+      "Mismatch"
+    ]
+  ],
+  "evidence": "README.md; examples/failing.md; .github/workflows/test.yml",
+  "icon": "logo-sq.png",
+  "result_caption": "Chromium check · sample data",
+  "left_action": "manual",
+  "files": [],
+  "left_origin": "Campaign test files",
+  "left_target": "Local test config",
+  "left_button": "Run test locally",
+  "right_actor": "Ryze AI",
+  "right_state": "Connected in sample",
+  "right_button": "Run tracking check",
+  "right_progress": "Review connected data alongside the browser check",
+  "right_done": "Review connected data alongside the browser check",
+  "right_platform": "Google Analytics 4",
+  "right_workflow": "related",
+  "right_prompt": "Review acquisition and landing-page events",
+  "right_connect_button": "Connect source",
+  "right_result_title": "Local result: Tracking check failed",
+  "right_result_context": "Local tool output"
+}

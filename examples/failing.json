@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "result": "fail",
+  "failedCases": 1,
+  "cases": [
+    {
+      "id": "broken",
+      "path": "/go/broken",
+      "hops": [
+        {
+          "path": "/go/broken",
+          "status": 302
+        },
+        {
+          "path": "/landing/broken",
+          "status": 200
+        }
+      ],
+      "findings": [
+        {
+          "check": "navigation",
+          "result": "pass",
+          "code": "PAGE_OK",
+          "message": "Loaded HTML at /landing/broken."
+        },
+        {
+          "check": "dataLayer",
+          "result": "fail",
+          "code": "EVENT_FIELDS_MISMATCH",
+          "message": "\"generate_lead\" fired after the click with missing or different fields: form_id."
+        },
+        {
+          "check": "tags",
+          "result": "fail",
+          "code": "TAG_MISSING",
+          "message": "utm_campaign is missing at HTTP hop 2 (/landing/broken)."
+        }
+      ]
+    }
+  ]
+}

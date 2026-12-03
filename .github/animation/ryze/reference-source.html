@@ -1,0 +1,190 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:640px;font-family:"Segoe UI",system-ui,sans-serif;background:#f4f2ec;overflow:hidden;color:#1f1f22}
+.panel{position:absolute;top:0;width:640px;height:640px;padding:22px 26px;overflow:hidden}
+#L{left:0}#R{left:640px;background:linear-gradient(160deg,#fff6f1,#fde8dd)}
+.divider{position:absolute;left:639px;top:30px;width:2px;height:580px;background:#e3dfd5}
+.cap{font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a8780;display:flex;align-items:center;gap:10px;height:30px}
+#R .cap{color:#e0602f}.cap img{height:22px}
+.eff{margin-left:auto;text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;border-radius:20px;padding:4px 12px;background:#fff;border:1.5px solid #e3dfd5;color:#555}
+#R .eff{border-color:#ffd2bf;color:#e0602f}
+.win{position:absolute;left:26px;width:588px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,20,.10);overflow:hidden}
+.bar{height:32px;background:#f7f6f2;border-bottom:1px solid #ece9e1;display:flex;align-items:center;padding:0 12px;gap:6px;font-size:12.5px;color:#8a8780}
+.bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sample{margin-left:auto;font-size:11px;color:#a29f97;border:1px solid #e6e2d8;border-radius:10px;padding:1px 8px;background:#fff}
+.btab{display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;font-size:12px;color:#222;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);margin-left:12px}
+.btab img{width:14px;height:14px}
+.url{margin:6px 12px;background:#f1efe9;border-radius:7px;padding:4px 10px;font-size:12.5px;color:#555}
+.page{display:flex;height:118px;border-top:1px solid #f0ede6}
+.nav{width:120px;border-right:1px solid #f0ede6;padding:8px;font-size:12.5px;color:#666}
+.nav div{padding:4px 7px;border-radius:6px}.nav .on{background:#eaf1fe;color:#0866ff;font-weight:600}
+.main{flex:1;padding:8px 12px;position:relative}
+.tools{display:flex;gap:6px;margin-bottom:8px}
+.tb{font-size:11.5px;font-weight:600;border:1.5px solid #d6d2c8;border-radius:7px;padding:3px 8px;color:#333;background:#fff;white-space:nowrap}
+.tb.act{border-color:#0866ff;color:#0657d6;background:#f0f5ff}
+.menu{position:absolute;background:#fff;border:1px solid #e3dfd5;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.12);font-size:12px;width:138px;z-index:5}
+.menu div{padding:5px 10px;white-space:nowrap}.menu .hl{background:#eaf1fe}
+.sk{height:9px;border-radius:5px;background:#f0ede6;margin:7px 0}
+.dlbar{height:30px;border-top:1px solid #ece9e1;background:#fafaf7;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11.5px;color:#777}
+.file{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e6e2d8;border-radius:8px;padding:3px 8px;font-size:12px;background:#fff;color:#222}
+.file b{background:#2e7d32;color:#fff;font-size:8.5px;border-radius:3px;padding:1px 3px}
+.cursor{position:absolute;width:22px;height:22px;z-index:50}
+.click{position:absolute;width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,107,53,.7);z-index:49}
+.msg{margin:6px 14px 0 auto;max-width:430px;background:#f1efe8;border-radius:14px;padding:8px 12px;font-size:13.5px;width:fit-content;min-width:40px}
+.step{display:flex;align-items:center;gap:9px;font-size:13.5px;padding:5px 14px;color:#2e9e5b;white-space:nowrap}
+.dot{width:20px;height:20px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none}
+.spin{width:14px;height:14px;border-radius:50%;border:2.5px solid #e9b39f;border-top-color:#d97757;display:inline-block}
+table{width:calc(100% - 28px);margin:2px 14px;border-collapse:collapse;font-size:12.5px}
+td{padding:4px 4px;border-bottom:1px solid #f0ede6}td.n{text-align:right;color:#444;white-space:nowrap}
+.pill{display:inline-block;border-radius:20px;padding:1px 8px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.ok{background:#e4f4ea;color:#21804a}.bad{background:#fde7e2;color:#c8412f}.warn{background:#fff3d6;color:#a26b00}
+#rin{position:absolute;left:0;right:0;top:0}
+.h3{font-size:14px;font-weight:700;padding:8px 14px 2px}
+.conn{margin:8px 14px 0;border:1.5px solid #f1dfd5;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:12px;background:#fff;font-size:13.5px}
+.conn img{width:38px;height:38px}.conn .sub{font-size:11.5px;color:#999}
+.cb{margin-left:auto;font-size:12.5px;font-weight:700;border-radius:8px;padding:6px 14px;background:#ff6b35;color:#fff}
+.live{margin-left:auto;font-size:12.5px;font-weight:700;color:#21804a;display:flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2ec46b;box-shadow:0 0 0 4px rgba(46,196,107,.18);display:inline-block}
+.inp{margin:12px 14px 0;border:1.5px solid #ece4de;border-radius:12px;padding:8px 8px 8px 12px;display:flex;align-items:center;font-size:13.5px;color:#aaa;background:#fff}
+.inp.foc{border-color:#ffb595}.inp .tx{color:#1f1f22}
+.send{margin-left:auto;width:28px;height:28px;border-radius:8px;background:#ff6b35;display:flex;align-items:center;justify-content:center}
+.chat{padding:10px 14px 0}
+.ub{margin-left:auto;max-width:380px;background:#f1efe8;border-radius:14px;padding:8px 12px;font-size:13.5px;width:fit-content}
+.rb{display:flex;gap:9px;margin-top:10px}.rb img{width:26px;height:26px;border-radius:7px}
+.rt{font-size:13.5px;line-height:1.45;min-height:39px}
+.rep{margin-top:8px;border:1.5px solid #f1dfd5;border-radius:12px;padding:10px 12px;background:#fff}
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.kpi{border:1px solid #f1e6df;border-radius:10px;padding:6px 9px;background:#fffaf7}.kl{font-size:11px;color:#888;white-space:nowrap}.kv{font-size:20px;font-weight:700;line-height:1.2}.kx{font-size:10.5px;font-weight:600;height:14px;white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:212px 1fr;gap:16px}.dt{font-size:11.5px;font-weight:700;color:#555;margin-bottom:4px}
+.bl{font-size:11px;color:#555;margin-top:6px}
+.brow{display:flex;align-items:center;gap:8px;font-size:12px;margin:2px 0 4px}.brow .tr{flex:1;height:14px}.brow .b{height:14px;border-radius:4px}.brow span{width:46px;text-align:right;font-weight:600}
+.sl{display:flex;align-items:center;gap:6px;font-size:11px;color:#555;margin:2px 0}
+.sl .nm{width:58px}.sl b{font-size:11.5px;width:40px}.sl b.e{text-align:left}.sl b.s{text-align:right}
+.iss{display:flex;align-items:center;gap:7px;font-size:12px;padding:5px 0;border-bottom:1px solid #f3eee8;line-height:1.25}.iss i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}.iss b{margin-left:auto;font-size:11.5px;white-space:nowrap}.iss small{display:block;color:#999;font-size:10.5px}
+</style></head>
+<body>
+<div class="panel" id="L">
+  <div class="cap">The skill on its own <span class="eff" id="effL"></span></div>
+  <div class="win" style="top:62px;height:242px">
+    <div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span class="btab"><img src="anim/meta.png">Meta Ads Manager</span></div>
+    <div class="url" id="url"></div>
+    <div class="page"><div class="nav" id="nav"></div><div class="main" id="main"></div></div>
+    <div class="dlbar" id="dlbar"></div>
+  </div>
+  <div class="win" style="top:316px;height:298px">
+    <div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">Claude</span><span class="sample">Sample data</span></div>
+    <div id="lc"></div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="panel" id="R">
+  <div class="cap"><img src="anim/logo.png"> The skill + Ryze AI <span class="eff" id="effR"></span></div>
+  <div class="win" style="top:62px;height:552px">
+    <div class="bar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span style="margin-left:10px">Claude with Ryze AI</span><span class="sample">Sample data · EUR · 28 days</span></div>
+    <div style="position:absolute;left:0;right:0;top:32px;bottom:0;overflow:hidden"><div id="rin"></div></div>
+  </div>
+</div>
+<script>
+const T=parseFloat((location.hash.match(/t=([\d.]+)/)||[0,0])[1]);
+const ease=x=>x<0?0:x>1?1:x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const CUR='<svg viewBox="0 0 24 24" width=22 height=22><path d="M4 2l15 9-7 1.6L8.6 20z" fill="#1f1f22" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function cursor(panel,x,y,ca){document.getElementById(panel).insertAdjacentHTML('beforeend',`<div class=cursor style="left:${x}px;top:${y}px">${CUR}</div>`+(ca>=0&&ca<0.35?`<div class=click style="left:${x-12}px;top:${y-12}px;transform:scale(${0.6+ca*2});opacity:${1-ca*2.6}"></div>`:''))}
+function path(pts,t){let x=pts[0][1],y=pts[0][2],ca=-1;for(let i=1;i<pts.length;i++){const[a,x0,y0]=pts[i-1],[b,x1,y1,c]=pts[i];if(t>=a&&t<=b){const e=ease((t-a)/(b-a));x=x0+(x1-x0)*e;y=y0+(y1-y0)*e}if(t>b){x=x1;y=y1;if(c)ca=t-b}}return[x,y,ca]}
+const SEND='<svg width=14 height=14 viewBox="0 0 14 14"><path d="M7 12V2M2.5 6.5L7 2l4.5 4.5" stroke=#fff stroke-width=2 fill=none stroke-linecap=round stroke-linejoin=round /></svg>';
+// numbers: only from the meta-ads-audit real run on sample data (examples/real-run.md)
+const LROWS=[["Site visitors 180d - Feed","€620, 0 purchases","check tracking","bad"],["Lookalike 3% purchasers","€81.82 / purchase","€591 over","bad"],["Ad: Meme video - cat","excess cost","€463 over","bad"],["Ad: Static - 20% off bundle","link CTR 1.80% → 1.05%","fatigue","warn"],["Advantage+ Audience - Broad","€16.28 / purchase","check headroom","ok"]];
+function ftable(k){let h='<table>';for(let i=0;i<k;i++){const r=LROWS[i];h+=`<tr><td>${r[0]}</td><td class=n>${r[1]}</td><td style="text-align:right"><span class="pill ${r[3]}">${r[2]}</span></td></tr>`}return h+'</table>'}
+// ---------- LEFT: Ads Manager by hand, 15 clicks + drag + send ----------
+{const t=T;const E1=0, E2=3.6, DRAG=8.7;
+ // click times (absolute)
+ const C1=[0.5,1.0,1.5,2.1,2.6,3.1].map(c=>E1+c);            // Ad sets, date, Last 28 days, Reports, Export table data, CSV
+ const C2=[0.4,0.9,1.4,1.9,2.5,3.0,3.6,4.1,4.6].map(c=>E2+c); // Ads, Breakdown, By time, Week, date, Last 8 weeks, Reports, Export table data, CSV
+
+ const tab=t<C1[0]?0:t<C2[0]?1:2;
+ const NAV=["Campaigns","Ad sets","Ads"];
+ document.getElementById('nav').innerHTML=NAV.map((n,i)=>`<div class="${i===tab?'on':''}">${n}</div>`).join('');
+ document.getElementById('url').innerHTML='🔒 adsmanager.facebook.com/adsmanager/manage/'+["campaigns","adsets","ads"][tab];
+ let date='This month', bd='Breakdown: None';
+ if(tab===1&&t>C1[2])date='Last 28 days';
+ if(tab===2){date=t>C2[5]?'Last 8 weeks':'Last 28 days';if(t>C2[3])bd='Breakdown: Week'}
+ if(t>=DRAG){date='Last 8 weeks';bd='Breakdown: Week'}
+ const dAct=(tab===1&&t>C1[2])||(tab===2&&t>C2[5])||t>=DRAG, bAct=bd!=='Breakdown: None';
+ let m=`<div class=tools><span class="tb ${dAct?'act':''}">${date} ▾</span><span class="tb ${bAct?'act':''}">${bd} ▾</span><span class="tb" style="margin-left:auto">Reports ▾</span></div><div class=sk style="width:92%"></div><div class=sk style="width:80%"></div><div class=sk style="width:86%"></div><div class=sk style="width:66%"></div>`;
+ const win=(a,b)=>t>=a&&t<b;
+ const DM=k=>`<div class=menu style="left:12px;top:30px"><div>This month</div><div class="${k===1?'hl':''}">Last 28 days</div><div class="${k===2?'hl':''}">Last 8 weeks</div></div>`;
+ const RM=k=>`<div class=menu style="right:12px;top:30px"><div>Create custom report</div><div class="${k?'hl':''}">Export table data</div></div>`;
+ const FM=k=>`<div class=menu style="right:154px;top:56px;width:110px"><div>.xlsx</div><div class="${k?'hl':''}">.csv</div></div>`;
+ // export 1
+ if(win(C1[1],C1[2]))m+=DM(t>C1[2]-0.2?1:0);
+ if(win(C1[3],C1[5])){m+=RM(t>C1[4]-0.2||t>C1[4]);}
+ if(win(C1[4],C1[5]))m+=FM(t>C1[5]-0.2);
+ // export 2
+ if(win(C2[1],C2[3]))m+=`<div class=menu style="left:120px;top:30px"><div>By delivery</div><div>By action</div><div class="${t>C2[2]-0.2?'hl':''}">By time</div></div>`;
+ if(win(C2[2],C2[3]))m+=`<div class=menu style="left:262px;top:30px;width:100px"><div>Day</div><div class="${t>C2[3]-0.2?'hl':''}">Week</div><div>Month</div></div>`;
+ if(win(C2[4],C2[5]))m+=DM(t>C2[5]-0.2?2:0);
+ if(win(C2[6],C2[8]))m+=RM(t>C2[7]-0.2);
+ if(win(C2[7],C2[8]))m+=FM(t>C2[8]-0.2);
+ document.getElementById('main').innerHTML=m;
+ const F=["adsets-28d.csv","ads-weekly-8w.csv"];
+ let dl='Downloads:';if(!(t>DRAG+0.3&&t<DRAG+1.2)){if(t>C1[5]+0.1)dl+=` <span class=file><b>CSV</b>${F[0]}</span>`;if(t>C2[8]+0.1)dl+=` <span class=file><b>CSV</b>${F[1]}</span>`}
+ document.getElementById('dlbar').innerHTML=dl;
+ // cursor coordinates (panel)
+ const navX=26+50, navY=i=>146+25*i, bx=26+120+12, by=144;
+ const DATE=[bx+40,by], BD=[bx+170,by], REP=[26+588-55,by];
+ const mi=(x,i)=>[x,170+26*i];
+ const EXP=mi(26+588-85,1), CSV=[26+588-12-154-50,170+26*2];
+ if(t<DRAG){const pts=[[0,300,210]];
+  const add=(tt,p)=>pts.push([tt,p[0],p[1],1]);
+  add(C1[0],[navX,navY(1)]);add(C1[1],DATE);add(C1[2],mi(bx+40,1));add(C1[3],REP);add(C1[4],EXP);add(C1[5],CSV);
+  add(C2[0],[navX,navY(2)]);add(C2[1],BD);add(C2[2],mi(bx+170,2));add(C2[3],[bx+280,170+26]);add(C2[4],DATE);add(C2[5],mi(bx+40,2));add(C2[6],REP);add(C2[7],EXP);add(C2[8],CSV);
+  pts.push([DRAG,26+588-150,62+242-14]);
+  const[x,y,ca]=path(pts,t);cursor('L',x,y,ca)}
+ let lc='';
+ if(t>=DRAG){const[x,y,ca]=path([[DRAG,26+588-150,62+242-14],[DRAG+0.3,140,62+242-14,1],[DRAG+1.2,200,380,1],[DRAG+2.6,200,380]],t);
+  const S=DRAG+1.3, SENT=DRAG+2.0;
+  if(t<DRAG+1.2&&t>DRAG+0.3)document.getElementById('L').insertAdjacentHTML('beforeend',`<div class=file style="position:absolute;left:${x+16}px;top:${y+12}px;z-index:49"><b>CSV</b>2 files</div>`);
+  if(t<DRAG+2.2)cursor('L',x,y,ca);
+
+  if(t>=DRAG+1.2)lc+=`<div style="padding:8px 14px;display:flex;gap:6px;flex-wrap:wrap">${F.map(f=>`<span class=file><b>CSV</b>${f}</span>`).join('')}</div>`;
+  const msg='Audit my Meta ads';const n=Math.round(msg.length*ease((t-S)/0.6));
+  if(t>S)lc+=`<div class=msg>${msg.slice(0,n)}</div>`;
+
+  const R0=SENT+0.2, R1=R0+1.1;
+  if(t>R0){const done=t>R1;lc+=`<div class=step><span class=dot><svg width=12 height=12 viewBox="0 0 12 12"><path d="M6 1v10M1 6h10M2.5 2.5l7 7M9.5 2.5l-7 7" stroke=#fff stroke-width=1.6/></svg></span>${done?'✓ About €1,673 of €12,315 to verify':`<span class=spin style="transform:rotate(${t*400}deg)"></span><span style="color:#444">Running meta-ads-audit…</span>`}</div>`}
+  if(t>R1)lc+=ftable(Math.min(5,Math.floor((t-R1)/0.35)+1));}
+ document.getElementById('lc').innerHTML=lc;
+ document.getElementById('effL').innerHTML=t < DRAG ? 'Export two reports' : 'Upload and ask';}
+// ---------- RIGHT: Ryze, 3 clicks ----------
+{const t=T;let h='';const CON=0.8, FOC=1.6, SND=2.5;
+
+
+ h+='<div class=h3>Connect your sources</div>';
+ const live=t>CON+0.4, press=t>CON&&t<=CON+0.4;
+ h+=`<div class=conn><img src="anim/meta.png"><div>Meta Ads<div class=sub>${live?'Ad account connected · EUR':'Ads Manager account'}</div></div>${live?'<span class=live><i></i>Live</span>':press?'<span class=spin style="margin-left:auto;transform:rotate('+t*500+'deg);border-color:#ffd2bf;border-top-color:#ff6b35"></span>':'<span class=cb>Connect Meta Ads</span>'}</div>`;
+ const q='Audit my Meta ads';
+ if(t<=SND){const n=Math.round(q.length*ease((t-FOC-0.1)/0.6));h+=`<div class="inp ${t>FOC?'foc':''}">${t>FOC+0.1?`<span class=tx>${q.slice(0,n)}</span>`:'Ask Claude about your ads…'}<span class=send>${SEND}</span></div>`}
+ else{h+=`<div class=chat><div class=ub>${q}</div>`;
+  const A0=SND+0.4;
+  if(t>A0){const ans='Verify about €1,673 of the €12,315 spent in 28 days. One ad shows fatigue. Check daily spend before raising a budget.';const m=Math.round(ans.length*ease((t-A0)/1.2));
+   h+=`<div class=rb><img src="anim/logo-sq.png"><div style="flex:1"><div class=rt>${ans.slice(0,m)}</div>`;
+   const D0=A0+1.3;
+   if(t>D0){const g=ease((t-D0)/1.1);
+    const kp=[["Spend, 28 days","€12,315","#1f1f22","sample account","#888"],["Costs to verify","€1,673","#c8412f","3 items","#c8412f"],["Pause candidate","€620","#c8412f","0 purchases","#c8412f"],["Check headroom","€16.28","#21804a","per purchase","#21804a"]];
+    let d='<div class=dash>'+kp.map(([l,v,c,x,xc],i)=>`<div class=kpi style="opacity:${ease((t-D0-i*0.12)/0.4)}"><div class=kl>${l}</div><div class=kv style="color:${c}">${v}</div><div class=kx style="color:${xc}">${x}</div></div>`).join('')+'</div>';
+    const sc=v=>v/90*100*g;
+    let b='<div class=dt>Cost per purchase</div>'+[["Advantage+ Audience - Broad",16.28,"#2ec46b"],["Lookalike 3% purchasers",81.82,"#e0603f"]].map(([l,v,c])=>`<div class=bl>${l}</div><div class=brow><span class=tr><div class=b style="width:${sc(v)}%;background:${c}"></div></span><span>€${(v*g).toFixed(2)}</span></div>`).join('');
+    const slope=(nm,a,z,as,zs,up)=>{const y0=up?13:3,y1=up?3:13;return `<div class=sl><span class=nm>${nm}</span><b class=s>${as}</b><svg width=56 height=16><line x1=4 y1=${y0} x2=${4+48*g} y2=${y0+(y1-y0)*g} stroke="#e0603f" stroke-width=2.5 stroke-linecap=round /><circle cx=4 cy=${y0} r=3 fill="#e0603f"/>${g>0.98?`<circle cx=52 cy=${y1} r=3 fill="#e0603f"/>`:''}</svg><b class=e style="color:#c8412f">${zs}</b></div>`};
+    b+='<div class=dt style="margin-top:9px">Fatigue · Static - 20% off bundle</div>'+slope('Link CTR',0,0,'1.80%','1.05%',0)+slope('Frequency',0,0,'1.40','2.40',1);
+    const iss=[["#c8412f","Site visitors 180d - Feed","0 purchases · check tracking","€620"],["#c8412f","Lookalike 3% purchasers","€81.82 per purchase","€591 over"],["#c8412f","Ad: Meme video - cat","excess cost","€463 over"],["#e8a400","Ad: Static - 20% off bundle","creative fatigue","€170 / week"],["#e8a400","Broad - Landing page views","spend to check, outside total","€1,850"]];
+    let li=iss.map(([c,tx,s,v],i)=>`<div class=iss style="opacity:${ease((t-D0-0.5-i*0.2)/0.4)}"><i style="background:${c}"></i><span>${tx}<small>${s}</small></span><b>${v}</b></div>`).join('');
+    h+=`<div class=rep>${d}<div class=dgrid><div>${b}</div><div><div class=dt>Issues · money involved</div>${li}</div></div></div>`}
+   h+='</div></div>'}
+  h+='</div>'}
+ const rin=document.getElementById('rin');rin.innerHTML=h;
+ if(t<SND+0.6){const CB=[26+588-14-14-62,94+8+25+29], IN=[300,CB[1]+62], SB=[26+588-14-8-16,IN[1]];
+  const[x,y,ca]=path([[0,300,420],[CON,CB[0],CB[1],1],[FOC,IN[0],IN[1],1],[SND,SB[0],SB[1],1],[SND+0.6,480,440]],t);cursor('R',x,y,ca)}
+ document.getElementById('effR').innerHTML=t < CON ? 'Connect Meta Ads' : 'Ask for live data';}
+
+</script></body></html>

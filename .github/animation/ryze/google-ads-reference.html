@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Google Ads audit with and without Ryze AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 1280px; height: 640px; padding: 38px; overflow: hidden;
+      background: #f5f4f0; color: #242323; font: 20px/1.35 "Segoe UI", system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    header img { width: 31px; height: 31px; object-fit: contain; }
+    h1 { margin: 0; font-size: 34px; letter-spacing: -.5px; }
+    header span { margin-left: auto; font-size: 17px; color: #65615b; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    section { padding: 25px; height: 493px; border: 1px solid #e0ddd7; border-radius: 20px; background: #fff; }
+    section:last-child { background: #fff8f4; border-color: #efc8b7; }
+    h2 { margin: 0 0 18px; font-size: 25px; }
+    ol { min-height: 126px; padding: 0; margin: 0; list-style: none; }
+    li { display: flex; align-items: center; gap: 10px; height: 42px; color: #51504b; }
+    li span { width: 23px; height: 23px; border: 1px solid #d5d1c9; border-radius: 50%;
+      text-align: center; font-size: 16px; }
+    li.current { color: #211b17; font-weight: 650; }
+    li.current span { border-color: #984020; color: #984020; }
+    li.done span { border-color: #dae9e1; background: #e7f2eb; color: #24613f; }
+    .reply { margin-top: 14px; padding: 16px; border: 1px solid #ebe8e3; border-radius: 12px; background: #fff; }
+    .reply header { margin: 0 0 10px; gap: 7px; color: #625e58; font-size: 15px; }
+    .reply header img { width: 19px; height: 19px; }
+    .reply p { margin: 0 0 11px; font-size: 23px; font-weight: 650; }
+    table { width: 100%; border-collapse: collapse; font-size: 17px; }
+    td { padding: 6px 0; border-top: 1px solid #eeeae6; }
+    td + td { text-align: right; color: #9d3327; }
+    .note { margin: 0; min-height: 36px; color: #65615b; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img alt="" src="assets/googleads.png">
+    <h1>Google Ads account audit</h1>
+    <span>“Audit my Google Ads account.”</span>
+  </header>
+  <main>
+    <section>
+      <h2>Skill alone</h2>
+      <ol id="manual"></ol>
+      <p class="note">Two CSVs from Google Ads.</p>
+      <div id="manual-result"></div>
+    </section>
+    <section>
+      <h2>Skill + Ryze AI</h2>
+      <ol id="connected"></ol>
+      <p class="note">Claude pulls both reports from the connected account.</p>
+      <div id="connected-result"></div>
+    </section>
+  </main>
+  <template id="result">
+    <div class="reply">
+      <header><img alt="" src="assets/claude.png">Claude · sample data</header>
+      <p>Three campaigns below break-even</p>
+      <table aria-label="Recorded losses after ad spend">
+        <tr><td>Hiking Boots</td><td>−$1,350</td></tr>
+        <tr><td>Display Remarketing</td><td>−$615</td></tr>
+        <tr><td>Trail Shoes</td><td>−$550</td></tr>
+      </table>
+    </div>
+  </template>
+  <script>
+    const seconds = Number(new URLSearchParams(location.hash.slice(1)).get('t') || 0);
+    const paths = {
+      manual: [
+        [0.2, 'Export Campaigns'],
+        [2.4, 'Export Campaigns by conversion action'],
+        [4.6, 'Upload both CSVs and ask Claude to audit']
+      ],
+      connected: [
+        [0.2, 'Connect Google Ads in Ryze once'],
+        [1.4, 'Ask Claude to audit']
+      ]
+    };
+
+    for (const [id, steps] of Object.entries(paths)) {
+      const completedAt = id === 'manual' ? 7.3 : 3.2;
+      for (const [index, [start, label]] of steps.entries()) {
+        const next = steps[index + 1]?.[0] ?? completedAt;
+        const item = document.createElement('li');
+        item.className = seconds >= next ? 'done' : seconds >= start ? 'current' : '';
+        const mark = document.createElement('span');
+        mark.textContent = item.className === 'done' ? '✓' : index + 1;
+        item.append(mark, label);
+        document.getElementById(id).append(item);
+      }
+      if (seconds >= completedAt) {
+        document.getElementById(id + '-result').append(document.getElementById('result').content.cloneNode(true));
+      }
+    }
+  </script>
+</body>
+</html>

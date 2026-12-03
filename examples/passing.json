@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "result": "pass",
+  "failedCases": 0,
+  "cases": [
+    {
+      "id": "working",
+      "path": "/go/working",
+      "hops": [
+        {
+          "path": "/go/working",
+          "status": 302
+        },
+        {
+          "path": "/landing/working",
+          "status": 200
+        }
+      ],
+      "findings": [
+        {
+          "check": "navigation",
+          "result": "pass",
+          "code": "PAGE_OK",
+          "message": "Loaded HTML at /landing/working."
+        },
+        {
+          "check": "dataLayer",
+          "result": "pass",
+          "code": "EVENT_OK",
+          "message": "Found \"generate_lead\" with the expected fields after the click."
+        },
+        {
+          "check": "tags",
+          "result": "pass",
+          "code": "TAGS_OK",
+          "message": "Required campaign tags kept their starting values at every checked URL."
+        }
+      ]
+    }
+  ]
+}

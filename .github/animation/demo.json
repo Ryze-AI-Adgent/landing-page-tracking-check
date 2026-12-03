@@ -1,0 +1,27 @@
+{
+  "title": "Check landing-page tracking",
+  "mode": "Loopback Chromium / intentionally broken campaign fixture",
+  "command": "npm run demo -- --case broken",
+  "result": [
+    [
+      "amber",
+      "Landing page tracking check: FAIL (1/1 failed)"
+    ],
+    [
+      "text",
+      "HTTP: /go/broken (302) -> /landing/broken (200)"
+    ],
+    [
+      "amber",
+      "FAIL EVENT_FIELDS_MISMATCH: \"generate_lead\" fired after the click with field mismatch: form_id."
+    ],
+    [
+      "amber",
+      "FAIL TAG_MISSING: utm_campaign is missing at HTTP hop 2 (/landing/broken)."
+    ]
+  ],
+  "exit_code": 1,
+  "footer": "Excerpt from the CLI report. The demo uses a fictional page and event.",
+  "alt": "Chromium replay reports a form ID mismatch and a missing campaign tag after HTTP 200.",
+  "capture_source_commit": "9a022dbe039f64233b751082b63fd6fc480389e3"
+}
